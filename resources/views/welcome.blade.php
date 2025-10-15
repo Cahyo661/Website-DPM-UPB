@@ -93,6 +93,9 @@
                     <a href="https://forge.laravel.com">Forge</a>
                     <a href="https://vapor.laravel.com">Vapor</a>
                     <a href="https://github.com/laravel/laravel">GitHub</a>
+                    <br>
+                        <a href="{{ route('aspirasi.create') }}">Kirim Aspirasi</a>
+                        <a href="{{ route('isu.publik') }}">Isu Kampus Publik</a>
                 </div>
             </div>
         </div>

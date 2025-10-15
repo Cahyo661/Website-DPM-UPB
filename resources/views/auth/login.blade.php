@@ -1,5 +1,7 @@
 @extends('layouts.auth')
 
+@section('title', 'DPM | Login')
+
 @section('main-content')
 <div class="container">
     <div class="row justify-content-center">
@@ -50,7 +52,7 @@
 
                                     <hr>
 
-                                    <div class="form-group">
+                                    <!-- <div class="form-group">
                                         <button type="button" class="btn btn-github btn-user btn-block">
                                             <i class="fab fa-github fa-fw"></i> {{ __('Login with GitHub') }}
                                         </button>
@@ -66,24 +68,24 @@
                                         <button type="button" class="btn btn-facebook btn-user btn-block">
                                             <i class="fab fa-facebook-f fa-fw"></i> {{ __('Login with Facebook') }}
                                         </button>
-                                    </div>
+                                    </div> -->
                                 </form>
 
                                 <hr>
 
-                                @if (Route::has('password.request'))
+                                <!-- @if (Route::has('password.request'))
                                     <div class="text-center">
                                         <a class="small" href="{{ route('password.request') }}">
                                             {{ __('Forgot Password?') }}
                                         </a>
                                     </div>
-                                @endif
+                                @endif -->
 
-                                @if (Route::has('register'))
+                                <!-- @if (Route::has('register'))
                                     <div class="text-center">
                                         <a class="small" href="{{ route('register') }}">{{ __('Create an Account!') }}</a>
                                     </div>
-                                @endif
+                                @endif -->
                             </div>
                         </div>
                     </div>

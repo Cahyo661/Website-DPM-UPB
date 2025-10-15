@@ -10,7 +10,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>@yield( 'title', 'DPM' )</title>
 
     <!-- Fonts -->
     <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
@@ -21,6 +21,9 @@
 
     <!-- Favicon -->
     <link href="{{ asset('img/favicon.png') }}" rel="icon" type="image/png">
+
+    <!-- Summernote CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
 </head>
 <body id="page-top">
 
@@ -30,25 +33,95 @@
     <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
         <!-- Sidebar - Brand -->
-        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-            <div class="sidebar-brand-icon rotate-n-15">
-                <i class="fas fa-laugh-wink"></i>
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('dashboard') }}">
+            <div class="sidebar-brand-icon">
+                <img src="{{ asset('img/logo.png') }}" alt="Logo DPM" style="height: 45px;">
             </div>
-            <div class="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
+            <div class="sidebar-brand-text mx-3" style="line-height: 1.5;"> <strong>DPM</strong> </div>
         </a>
 
         <!-- Divider -->
         <hr class="sidebar-divider my-0">
 
         <!-- Nav Item - Dashboard -->
-        <li class="nav-item {{ Nav::isRoute('home') }}">
-            <a class="nav-link" href="{{ route('home') }}">
+        <li class="nav-item {{ Nav::isRoute('dashboard') }}">
+            <a class="nav-link" href="{{ route('dashboard') }}">
                 <i class="fas fa-fw fa-tachometer-alt"></i>
                 <span>{{ __('Dashboard') }}</span></a>
         </li>
 
         <!-- Divider -->
         <hr class="sidebar-divider">
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            {{ __('Data Management') }}
+        </div>
+
+
+        <!-- Nav Item - Anggota -->
+        <li class="nav-item {{ request()->routeIs('anggota-dpm.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('anggota-dpm.index') }}">
+                <i class="fas fa-fw fa-users"></i>
+                <span>{{ __('Anggota DPM') }}</span>
+            </a>
+        </li>
+
+        <!-- Nav Item - Visi Misi -->
+        <li class="nav-item {{ request()->routeIs('visi-misi.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('visi-misi.index') }}">
+                <i class="fas fa-fw fa-bullseye"></i>
+                <span>{{ __('Visi & Misi') }}</span>
+            </a>
+        </li>
+
+        <!-- Nav Item - Aspirasi Mahasiswa -->
+        <li class="nav-item {{ request()->routeIs('aspirasi.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('aspirasi.index') }}">
+                <i class="fas fa-fw fa-comments"></i>
+                <span>{{ __('Aspirasi Mahasiswa') }}</span>
+            </a>
+        </li>
+
+        <!-- Nav Item - Isu Kampus -->
+        <li class="nav-item {{ request()->routeIs('isu-kampus.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('isu-kampus.index') }}">
+                <i class="fas fa-fw fa-question-circle"></i>
+                <span>{{ __('Isu Kampus') }}</span>
+            </a>
+        </li>
+
+        <!-- Nav Item - Keaktifan Organisasi -->
+        <li class="nav-item {{ request()->routeIs('keaktifan.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('keaktifan.index') }}">
+                <i class="fas fa-fw fa-calendar"></i>
+                <span>{{ __('Keaktifan ORMAWA') }}</span>
+            </a>
+        </li>
+
+        <!-- Nav Item - LPJ Organisasi -->
+        <li class="nav-item {{ request()->routeIs('lpj-organisasi.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('lpj-organisasi.index') }}">
+                <i class="fas fa-fw fa-file-alt"></i>
+                <span>{{ __('LPJ ORMAWA') }}</span>
+            </a>
+        </li>
+
+        <!-- Nav Item - Proposal Organisasi -->
+        <li class="nav-item {{ request()->routeIs('proposal-kegiatan.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('proposal-kegiatan.index') }}">
+                <i class="fas fa-fw fa-archive"></i>
+                <span>{{ __('Proposal ORMAWA') }}</span>
+            </a>
+        </li>
+
+        <!-- Nav Item - Proposal Organisasi -->
+        <li class="nav-item {{ request()->routeIs('komisi.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('komisi.index') }}">
+                <i class="fas fa-fw fa-handshake"></i>
+                <span>{{ __('KOMISI') }}</span>
+            </a>
+        </li>
 
         <!-- Heading -->
         <div class="sidebar-heading">
@@ -96,26 +169,11 @@
                     <i class="fa fa-bars"></i>
                 </button>
 
-                <!-- Topbar Search -->
-                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
-                    <div class="input-group">
-                        <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
-                        <div class="input-group-append">
-                            <button class="btn btn-primary" type="button">
-                                <i class="fas fa-search fa-sm"></i>
-                            </button>
-                        </div>
-                    </div>
-                </form>
-
                 <!-- Topbar Navbar -->
                 <ul class="navbar-nav ml-auto">
 
                     <!-- Nav Item - Search Dropdown (Visible Only XS) -->
                     <li class="nav-item dropdown no-arrow d-sm-none">
-                        <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-search fa-fw"></i>
-                        </a>
                         <!-- Dropdown - Messages -->
                         <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in" aria-labelledby="searchDropdown">
                             <form class="form-inline mr-auto w-100 navbar-search">
@@ -131,108 +189,85 @@
                         </div>
                     </li>
 
+                    @php
+                        $keaktifanBaru = \App\Models\KeaktifanOrganisasi::latest()->take(5)->get();
+                    @endphp
+
                     <!-- Nav Item - Alerts -->
                     <li class="nav-item dropdown no-arrow mx-1">
                         <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fas fa-bell fa-fw"></i>
-                            <!-- Counter - Alerts -->
-                            <span class="badge badge-danger badge-counter">3+</span>
+                            @if ($keaktifanBaru->count())
+                                <span class="badge badge-danger badge-counter">{{ $keaktifanBaru->count() }}</span>
+                            @endif
                         </a>
+
                         <!-- Dropdown - Alerts -->
                         <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="alertsDropdown">
                             <h6 class="dropdown-header">
-                                Alerts Center
+                                Keaktifan Organisasi Terbaru
                             </h6>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
-                                <div class="mr-3">
-                                    <div class="icon-circle bg-primary">
-                                        <i class="fas fa-file-alt text-white"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="small text-gray-500">December 12, 2019</div>
-                                    <span class="font-weight-bold">A new monthly report is ready to download!</span>
-                                </div>
-                            </a>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
+
+                            @forelse ($keaktifanBaru as $item)
+                            <a class="dropdown-item d-flex align-items-center" href="{{ route('keaktifan.index') }}">
                                 <div class="mr-3">
                                     <div class="icon-circle bg-success">
-                                        <i class="fas fa-donate text-white"></i>
+                                        <i class="fas fa-calendar-check text-white"></i>
                                     </div>
                                 </div>
                                 <div>
-                                    <div class="small text-gray-500">December 7, 2019</div>
-                                    $290.29 has been deposited into your account!
+                                    <div class="small text-gray-500">{{ \Carbon\Carbon::parse($item->tanggal_pelaksana)->format('d M Y') }}</div>
+                                    <span class="font-weight-bold">{{ $item->nama_kegiatan }}</span><br>
+                                    <small class="text-muted">{{ $item->nama_organisasi }} - {{ $item->nama_ketua }}</small>
                                 </div>
                             </a>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
-                                <div class="mr-3">
-                                    <div class="icon-circle bg-warning">
-                                        <i class="fas fa-exclamation-triangle text-white"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="small text-gray-500">December 2, 2019</div>
-                                    Spending Alert: We've noticed unusually high spending for your account.
-                                </div>
-                            </a>
-                            <a class="dropdown-item text-center small text-gray-500" href="#">Show All Alerts</a>
+                            @empty
+                            <div class="dropdown-item text-center text-muted small">
+                                Tidak ada data keaktifan terbaru.
+                            </div>
+                            @endforelse
+
+                            <a class="dropdown-item text-center small text-gray-500" href="{{ route('keaktifan.index') }}">Lihat Semua</a>
                         </div>
                     </li>
 
                     <!-- Nav Item - Messages -->
                     <li class="nav-item dropdown no-arrow mx-1">
+                        @php
+                            $aspirasiBaru = \App\Models\AspirasiMahasiswa::where('status', 'Menunggu')->latest()->take(5)->get();
+                        @endphp
+
                         <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fas fa-envelope fa-fw"></i>
-                            <!-- Counter - Messages -->
-                            <span class="badge badge-danger badge-counter">7</span>
+                            @if ($aspirasiBaru->count())
+                                <span class="badge badge-danger badge-counter">{{ $aspirasiBaru->count() }}</span>
+                            @endif
                         </a>
+
                         <!-- Dropdown - Messages -->
                         <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="messagesDropdown">
                             <h6 class="dropdown-header">
-                                Message Center
+                                Aspirasi Terbaru
                             </h6>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
-                                <div class="dropdown-list-image mr-3">
-                                    <img class="rounded-circle" src="https://source.unsplash.com/fn_BT9fwg_E/60x60" alt="">
-                                    <div class="status-indicator bg-success"></div>
-                                </div>
-                                <div class="font-weight-bold">
-                                    <div class="text-truncate">Hi there! I am wondering if you can help me with a problem I've been having.</div>
-                                    <div class="small text-gray-500">Emily Fowler · 58m</div>
-                                </div>
-                            </a>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
-                                <div class="dropdown-list-image mr-3">
-                                    <img class="rounded-circle" src="https://source.unsplash.com/AU4VPcFN4LE/60x60" alt="">
-                                    <div class="status-indicator"></div>
-                                </div>
-                                <div>
-                                    <div class="text-truncate">I have the photos that you ordered last month, how would you like them sent to you?</div>
-                                    <div class="small text-gray-500">Jae Chun · 1d</div>
-                                </div>
-                            </a>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
-                                <div class="dropdown-list-image mr-3">
-                                    <img class="rounded-circle" src="https://source.unsplash.com/CS2uCrpNzJY/60x60" alt="">
-                                    <div class="status-indicator bg-warning"></div>
-                                </div>
-                                <div>
-                                    <div class="text-truncate">Last month's report looks great, I am very happy with the progress so far, keep up the good work!</div>
-                                    <div class="small text-gray-500">Morgan Alvarez · 2d</div>
-                                </div>
-                            </a>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
-                                <div class="dropdown-list-image mr-3">
-                                    <img class="rounded-circle" src="https://source.unsplash.com/Mv9hjnEUHR4/60x60" alt="">
-                                    <div class="status-indicator bg-success"></div>
-                                </div>
-                                <div>
-                                    <div class="text-truncate">Am I a good boy? The reason I ask is because someone told me that people say this to all dogs, even if they aren't good...</div>
-                                    <div class="small text-gray-500">Chicken the Dog · 2w</div>
-                                </div>
-                            </a>
-                            <a class="dropdown-item text-center small text-gray-500" href="#">Read More Messages</a>
+
+                            @if ($aspirasiBaru->count())
+                                @foreach ($aspirasiBaru as $asp)
+                                <a class="dropdown-item d-flex align-items-center" href="{{ route('aspirasi.index') }}">
+                                    <div class="dropdown-list-image mr-3">
+                                        <img class="rounded-circle" src="{{ asset('img/svg/messages.jpeg') }}" alt="">
+                                    </div>
+                                    <div class="font-weight-bold">
+                                        <div class="text-truncate"><strong>{{ $asp->nama }}</strong></div>
+                                        <div class="small text-muted">{{ Str::limit($asp->aspirasi, 50) }}</div>
+                                        <div class="small text-gray-500">{{ $asp->created_at->format('d M Y H:i') }}</div>
+                                    </div>
+                                </a>
+                                @endforeach
+                            @else
+                                <div class="dropdown-item text-center text-muted small">Tidak ada aspirasi baru.</div>
+                            @endif
+
+                            <a class="dropdown-item text-center small text-gray-500" href="{{ route('aspirasi.index') }}">Lihat Semua</a>
                         </div>
                     </li>
 
@@ -240,24 +275,26 @@
 
                     <!-- Nav Item - User Information -->
                     <li class="nav-item dropdown no-arrow">
-                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->name }}</span>
-                            <figure class="img-profile rounded-circle avatar font-weight-bold" data-initial="{{ Auth::user()->name[0] }}"></figure>
-                        </a>
+                        @auth
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->name }}</span>
+                                <figure class="img-profile rounded-circle avatar font-weight-bold" data-initial="{{ Auth::user()->name[0] }}"></figure>
+                            </a>
+                        @endauth
                         <!-- Dropdown - User Information -->
                         <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
                             <a class="dropdown-item" href="{{ route('profile') }}">
                                 <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                 {{ __('Profile') }}
                             </a>
-                            <a class="dropdown-item" href="javascript:void(0)">
+                            <!-- <a class="dropdown-item" href="javascript:void(0)">
                                 <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
                                 {{ __('Settings') }}
                             </a>
                             <a class="dropdown-item" href="javascript:void(0)">
                                 <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
                                 {{ __('Activity Log') }}
-                            </a>
+                            </a> -->
                             <div class="dropdown-divider"></div>
                             <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
                                 <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
@@ -286,7 +323,7 @@
         <footer class="sticky-footer bg-white">
             <div class="container my-auto">
                 <div class="copyright text-center my-auto">
-                    <span>Copyright &copy; <a href="https://github.com/aleckrh" target="_blank">Aleckrh</a> {{ now()->year }}</span>
+                    <span>Copyright &copy; <a href="{{ route('dashboard') }}">DEWAN PERWAKILAN MAHASISWA</a> {{ now()->year }}</span>
                 </div>
             </div>
         </footer>
@@ -329,5 +366,40 @@
 <script src="{{ asset('vendor/bootstrap/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('vendor/jquery-easing/jquery.easing.min.js') }}"></script>
 <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
+
+<!-- Summernote JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
+
+<script>
+    $('#summernote').summernote({
+        height: 250,
+        callbacks: {
+            onImageUpload: function(files) {
+                uploadImage(files[0]);
+            }
+        }
+    });
+
+    function uploadImage(file) {
+        var data = new FormData();
+        data.append("file", file);
+        $.ajax({
+            url: "{{ route('summernote.upload') }}",
+            method: "POST",
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            data: data,
+            contentType: false,
+            processData: false,
+            success: function(url) {
+                $('#summernote').summernote('insertImage', url);
+            },
+            error: function(data) {
+                console.error("Upload gagal");
+            }
+        });
+    }
+</script>
 </body>
 </html>

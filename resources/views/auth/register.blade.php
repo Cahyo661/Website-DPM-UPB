@@ -1,5 +1,7 @@
 @extends('layouts.auth')
 
+@section('title', 'DPM | Registrasi')
+
 @section('main-content')
 <div class="container">
     <div class="row justify-content-center">

@@ -1,5 +1,7 @@
 @extends('layouts.auth')
 
+@section('title', 'DPM | Verify')
+
 @section('main-content')
 <div class="container">
     <div class="row justify-content-center">

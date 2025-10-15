@@ -29,8 +29,15 @@ class HomeController extends Controller
         $widget = [
             'users' => $users,
             //...
+            'anggota' => \App\Models\AnggotaDpm::count(),
+            'aspirasi' => \App\Models\AspirasiMahasiswa::count(),
+            'aspirasi_menunggu' => \App\Models\AspirasiMahasiswa::where('status', 'Menunggu')->count(),
+            'isu' => \App\Models\IsuKampus::count(),
+            'keaktifan' => \App\Models\KeaktifanOrganisasi::count(),
+            'lpj-organisasi' => \App\Models\LPJKegiatan::count(),
+            'proposal-kegiatan' => \App\Models\ProposalKegiatan::count(),
         ];
 
-        return view('home', compact('widget'));
+        return view('dashboard', compact('widget'));
     }
 }

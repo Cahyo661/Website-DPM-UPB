@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\AspirasiMahasiswa;
+use App\Models\IsuKampus;
+use App\Models\AnggotaDpm;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -16,7 +20,13 @@ class ProfileController extends Controller
 
     public function index()
     {
-        return view('profile');
+        $stats = [
+            'aspirasi_respon' => AspirasiMahasiswa::where('status', 'Diterima')->count(),
+            'anggota_dpm' => AnggotaDpm::count(),
+            'isu_kampus' => IsuKampus::count(),
+        ];
+
+        return view('profile', compact('stats'));
     }
 
     public function update(Request $request)

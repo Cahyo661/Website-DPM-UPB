@@ -1,5 +1,7 @@
 @extends('layouts.admin')
 
+@section('title', 'DPM | Profile')
+
 @section('main-content')
     <!-- Page Heading -->
     <h1 class="h3 mb-4 text-gray-800">{{ __('Profile') }}</h1>
@@ -27,44 +29,40 @@
 
         <div class="col-lg-4 order-lg-2">
 
-            <div class="card shadow mb-4">
+            <div class="card shadow mb-4 text-center">
                 <div class="card-profile-image mt-4">
-                    <figure class="rounded-circle avatar avatar font-weight-bold" style="font-size: 60px; height: 180px; width: 180px;" data-initial="{{ Auth::user()->name[0] }}"></figure>
-                </div>
-                <div class="card-body">
-
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="text-center">
-                                <h5 class="font-weight-bold">{{  Auth::user()->fullName }}</h5>
-                                <p>Administrator</p>
-                            </div>
-                        </div>
+                    @if(Auth::user()->foto)
+                    <img src="{{ asset('storage/foto_user/' . Auth::user()->foto) }}" class="rounded-circle" style="height: 150px; width: 150px; object-fit: cover;">
+                    @else
+                    <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center mx-auto" style="height: 150px; width: 150px; font-size: 50px;">
+                        {{ strtoupper(Auth::user()->name[0]) }}
                     </div>
+                    @endif
+                </div>
+                <div class="card-body mt-3">
+                    <h5 class="font-weight-bold">{{ Auth::user()->fullName }}</h5>
+                    <p class="text-muted mb-1">Administrator</p>
+                    <small class="text-muted">{{ Auth::user()->email }}</small>
 
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="card-profile-stats">
-                                <span class="heading">22</span>
-                                <span class="description">Friends</span>
-                            </div>
+                    <hr class="my-3">
+
+                    <div class="row text-center">
+                        <div class="col">
+                            <span class="d-block font-weight-bold">{{ $stats['aspirasi_respon'] ?? 0 }}</span>
+                            <small class="text-muted">Aspirasi Diterima</small>
                         </div>
-                        <div class="col-md-4">
-                            <div class="card-profile-stats">
-                                <span class="heading">10</span>
-                                <span class="description">Photos</span>
-                            </div>
+                        <div class="col">
+                            <span class="d-block font-weight-bold">{{ $stats['anggota_dpm'] ?? 0 }}</span>
+                            <small class="text-muted">Anggota DPM</small>
                         </div>
-                        <div class="col-md-4">
-                            <div class="card-profile-stats">
-                                <span class="heading">89</span>
-                                <span class="description">Comments</span>
-                            </div>
+                        <div class="col">
+                            <span class="d-block font-weight-bold">{{ $stats['isu_kampus'] ?? 0 }}</span>
+                            <small class="text-muted">Isu Ditambahkan</small>
                         </div>
                     </div>
                 </div>
             </div>
-
+            
         </div>
 
         <div class="col-lg-8 order-lg-1">
